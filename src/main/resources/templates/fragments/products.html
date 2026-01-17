@@ -1,0 +1,18 @@
+<div th:fragment="productList">
+  <h4 class="text-center mt-3 mb-3">Danh sách sản phẩm</h4>
+
+  <div class="row">
+    <div class="col-sm-6 mb-3" th:each="product : ${products}">
+      <div class="card shadow-sm">
+        <img th:src="@{/img/{file}(file=${product.imageUrl})}" class="card-img-top" alt="product" />
+        <div class="card-body">
+          <h5 class="card-title" th:text="${product.name}">Product Name</h5>
+          <p class="text-success" th:text="${#numbers.formatDecimal(product.price,0,'COMMA',0,'POINT')} + ' VNĐ'">Price</p>
+          <form th:action="@{/cart/{cartId}/add/{productId}(cartId=${cartId},productId=${product.id})}" method="post">
+            <button class="btn btn-sm btn-primary float-right">Thêm vào giỏ hàng</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

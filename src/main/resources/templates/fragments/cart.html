@@ -1,0 +1,40 @@
+<div th:fragment="cartView">
+  <h4 class="text-center mt-3 mb-3">Giỏ hàng</h4>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th>Sản phẩm</th>
+      <th>SL</th>
+      <th>Thành tiền</th>
+      <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cartItems}">
+      <td th:text="${item.product.name}"></td>
+      <td th:text="${item.quantity}"></td>
+      <td th:text="${#numbers.formatDecimal(item.product.price * item.quantity,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+      <td>
+        <form th:action="@{/cart/item/{id}/increase(id=${item.id})}" method="post" style="display:inline">
+          <button class="btn btn-sm btn-success">+</button>
+        </form>
+        <form th:action="@{/cart/item/{id}/decrease(id=${item.id})}" method="post" style="display:inline">
+          <button class="btn btn-sm btn-warning">-</button>
+        </form>
+        <form th:action="@{/cart/item/{id}/remove(id=${item.id})}" method="post" style="display:inline">
+          <button class="btn btn-sm btn-danger">x</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p class="text-right font-weight-bold">
+    Tổng tiền: <span th:text="${#numbers.formatDecimal(totalAmount,0,'COMMA',0,'POINT')} + ' VNĐ'">0 VNĐ</span>
+  </p>
+
+  <form th:action="@{/cart/{id}/clear(id=${cartId})}" method="post">
+    <button class="btn btn-sm btn-outline-danger">Xóa toàn bộ giỏ hàng</button>
+  </form>
+</div>

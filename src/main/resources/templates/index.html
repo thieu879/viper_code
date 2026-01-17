@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RE Shopping Cart</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" th:href="@{/css/cart.css}" />
+</head>
+<body>
+<header class="text-center mt-3 mb-3">
+  <h3>Chào mừng các bạn đến với RE Shop</h3>
+  <p>Chúc các bạn có trải nghiệm mua sắm vui vẻ ^.^</p>
+</header>
+
+<main class="container">
+  <div class="row">
+    <div class="col-lg-6">
+      <div th:replace="fragments/products :: productList"></div>
+    </div>
+    <div class="col-lg-6">
+      <div th:replace="fragments/cart :: cartView"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="text-center mt-4 mb-3">
+  Website: RE Shop - Develop By:
+  <a href="https://www.facebook.com/daonguyendev/" target="_blank">Đạo Nguyễn</a>
+</footer>
+</body>
+</html>
